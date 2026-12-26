@@ -1,0 +1,48 @@
+# =====================================================================
+#  YLTA — Réveil quotidien de la base Supabase
+#  Les projets Supabase gratuits se mettent en pause après 7 jours sans
+#  activité. Ce programme interroge la base une fois par jour pour
+#  qu'elle reste toujours active. Gratuit (GitHub Actions).
+#
+#  Il lit l'URL et la clé "anon" directement dans js/db.js : rien à
+#  configurer. Lancement manuel possible : onglet "Actions" du dépôt >
+#  "Réveil Supabase" > "Run workflow".
+# =====================================================================
+name: Réveil Supabase
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # tous les jours vers 6 h 17 (heure de Lomé / UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Interroger la base
+        run: |
+          URL=$(grep -oP "url:\s*'\K[^']+" js/db.js | head -1)
+          KEY=$(grep -oP "anonKey:\s*'\K[^']+" js/db.js | head -1)
+
+          if [ -z "$URL" ] || echo "$URL$KEY" | grep -q "VOTRE"; then
+            echo "::notice::js/db.js n'est pas encore configuré : rien à réveiller."
+            exit 0
+          fi
+
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 \
+            "$URL/rest/v1/evenements?select=id&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+
+          echo "Réponse de Supabase : HTTP $CODE"
+          if [ "$CODE" != "200" ]; then
+            echo "::error::La base ne répond pas (HTTP $CODE). Elle est peut-être en pause : ouvrez supabase.com et cliquez sur Restore."
+            exit 1
+          fi
+          echo "Base active ✅"

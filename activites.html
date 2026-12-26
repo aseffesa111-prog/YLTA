@@ -29,7 +29,7 @@
         <a href="activites.html" class="active">Activités</a>
         <a href="actualites.html">Actualités</a>
         <a href="contact.html">Contact</a>
-        <a href="contact.html#rejoindre" class="btn-nav">Rejoindre YLTA</a>
+        <a href="adhesion.html" class="btn-nav">Rejoindre YLTA</a>
       </div>
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -50,13 +50,35 @@
     </div>
   </section>
 
+  <!-- Prochains événements (affiché seulement s'il y en a) -->
+  <section class="section agenda-section" id="agenda" hidden>
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">À l'agenda</span>
+        <h2 class="section-title">Prochains événements</h2>
+        <p class="section-subtitle mx-auto">Webinaires, formations, ateliers, visites… Retrouvez les prochains rendez-vous de YLTA et inscrivez-vous.</p>
+      </div>
+      <div class="agenda-list" id="agendaList"></div>
+    </div>
+  </section>
+
   <!-- Activités Détaillées -->
   <section class="section">
     <div class="container">
 
+      <!-- Menu des activités -->
+      <nav class="activity-nav" aria-label="Types d'activités">
+        <a href="#formations">Formations</a>
+        <a href="#webinaires">Webinaires</a>
+        <a href="#ateliers">Ateliers</a>
+        <a href="#conferences">Conférences</a>
+        <a href="#visites">Visites d'entreprise</a>
+        <a href="#reseautage">Réseautage</a>
+      </nav>
+
       <!-- Formations -->
-      <div class="activity-detail reveal">
-        <div class="activity-icon blue">🎓</div>
+      <div class="activity-detail reveal" id="formations">
+        <div class="activity-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v5"/></svg></div>
         <div>
           <h2>Formations</h2>
           <p>Nos formations sont conçues pour offrir aux jeunes professionnels et étudiants des connaissances pratiques et opérationnelles dans les domaines clés de la Supply Chain, de la logistique et du transport.</p>
@@ -66,12 +88,13 @@
             <li>Entreposage et gestion des stocks</li>
             <li>Outils digitaux et technologies logistiques</li>
           </ul>
+          <div class="realisations" data-type="Formation"></div>
         </div>
       </div>
 
       <!-- Webinaires -->
-      <div class="activity-detail reveal">
-        <div class="activity-icon gold">💻</div>
+      <div class="activity-detail reveal" id="webinaires">
+        <div class="activity-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8 5 2.5-5 2.5z"/></svg></div>
         <div>
           <h2>Webinaires</h2>
           <p>Des sessions en ligne interactives accessibles depuis n'importe quel pays africain. Nos webinaires réunissent des experts reconnus du secteur pour partager des insights et des tendances du marché.</p>
@@ -80,12 +103,13 @@
             <li>Sessions de questions-réponses</li>
             <li>Replays disponibles pour les membres</li>
           </ul>
+          <div class="realisations" data-type="Webinaire"></div>
         </div>
       </div>
 
       <!-- Ateliers -->
-      <div class="activity-detail reveal">
-        <div class="activity-icon blue">🛠️</div>
+      <div class="activity-detail reveal" id="ateliers">
+        <div class="activity-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
         <div>
           <h2>Ateliers Pratiques</h2>
           <p>Nos ateliers favorisent l'apprentissage par la pratique. Les participants travaillent sur des cas réels et développent des compétences immédiatement applicables en milieu professionnel.</p>
@@ -94,12 +118,13 @@
             <li>Travaux en groupe collaboratifs</li>
             <li>Simulations et jeux de rôles logistiques</li>
           </ul>
+          <div class="realisations" data-type="Atelier"></div>
         </div>
       </div>
 
       <!-- Conférences -->
-      <div class="activity-detail reveal">
-        <div class="activity-icon gold">🎤</div>
+      <div class="activity-detail reveal" id="conferences">
+        <div class="activity-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></div>
         <div>
           <h2>Conférences</h2>
           <p>Des événements majeurs organisés en présentiel et en ligne, réunissant professionnels, académiciens, étudiants et décideurs pour discuter des enjeux actuels et futurs du secteur logistique en Afrique.</p>
@@ -108,12 +133,13 @@
             <li>Keynotes inspirants</li>
             <li>Opportunités de networking</li>
           </ul>
+          <div class="realisations" data-type="Conférence"></div>
         </div>
       </div>
 
       <!-- Visites d'entreprise -->
-      <div class="activity-detail reveal">
-        <div class="activity-icon blue">🏭</div>
+      <div class="activity-detail reveal" id="visites">
+        <div class="activity-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg></div>
         <div>
           <h2>Visites d'Entreprise</h2>
           <p>Des visites immersives au sein d'entreprises leaders de la logistique et du transport pour découvrir les réalités du terrain, les processus opérationnels et les opportunités d'emploi ou de stage.</p>
@@ -122,6 +148,22 @@
             <li>Échanges avec les professionnels</li>
             <li>Identification d'opportunités de stages et d'emplois</li>
           </ul>
+          <div class="realisations" data-type="Visite d'entreprise"></div>
+        </div>
+      </div>
+
+      <!-- Réseautage -->
+      <div class="activity-detail reveal" id="reseautage">
+        <div class="activity-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></div>
+        <div>
+          <h2>Réseautage</h2>
+          <p>Des moments d'échange et de networking pour bâtir des relations professionnelles solides entre étudiants, jeunes professionnels et acteurs du secteur à travers le continent.</p>
+          <ul>
+            <li>Rencontres entre membres et professionnels</li>
+            <li>Partage d'opportunités de stages et d'emplois</li>
+            <li>Échanges sur nos canaux communautaires</li>
+          </ul>
+          <div class="realisations" data-type="Réseautage"></div>
         </div>
       </div>
 
@@ -135,7 +177,7 @@
         <h2>Participez à nos prochaines activités</h2>
         <p>Rejoignez YLTA pour être informé de toutes nos activités et y participer gratuitement.</p>
         <div class="hero-buttons" style="justify-content: center;">
-          <a href="contact.html#rejoindre" class="btn btn-primary">Rejoindre YLTA ✦</a>
+          <a href="adhesion.html" class="btn btn-primary">Rejoindre YLTA ✦</a>
           <a href="actualites.html" class="btn btn-outline">Voir les actualités →</a>
         </div>
       </div>
@@ -180,7 +222,7 @@
         </div>
         <div class="footer-col">
           <h4>Nous Rejoindre</h4>
-          <a href="contact.html#rejoindre">Devenir Membre</a>
+          <a href="adhesion.html">Devenir Membre</a>
           <a href="contact.html">Nous Contacter</a>
         </div>
       </div>
@@ -190,6 +232,10 @@
     </div>
   </footer>
 
+  <script src="js/vendor/supabase-2.120.0.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/event-viewer.js"></script>
+  <script src="js/activites.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

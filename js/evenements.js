@@ -1,78 +1,114 @@
-// Liste de vos événements
-// Pour ajouter un nouvel événement, copiez-collez un bloc entre accolades {} et modifiez les informations.
-const evenements = [
-  {
-    titre: "Premier Webinaire YLTA",
-    date: "À venir",
-    description: "Notre tout premier webinaire réunira des experts de la Supply Chain pour discuter des opportunités de carrière pour les jeunes en Afrique.",
-    image: "📅",
-    estImage: false
-  },
+/* ========================================
+   YLTA — Page Actualités
+   Les événements sont gérés depuis le dashboard (/admin/).
+   La liste ci-dessous ne sert que si la base n'est pas joignable.
+   ======================================== */
+
+const EVENEMENTS_SECOURS = [
   {
     titre: "Lancement Officiel de YLTA",
-    date: "2025",
-    description: "L'association Youth in Logistics & Transport - Africa est officiellement lancée par ses 7 membres fondateurs avec pour ambition de connecter les jeunes du secteur à travers le continent.",
-    image: "🚀", // Mettez ici le nom de l'image (ex: "lancement.jpg") ou un emoji
-    estImage: false // Mettez "true" si c'est une vraie image, "false" si c'est un emoji
+    type: "Événement",
+    date_evenement: null,
+    description: "L'association Youth in Logistics & Transport - Africa est officiellement lancée par ses 7 membres fondateurs avec pour ambition de connecter les jeunes du secteur à travers le continent."
   },
   {
-    titre: "Ouverture du Groupe WhatsApp",
-    date: "2025",
-    description: "Rejoignez notre groupe WhatsApp pour échanger avec d'autres passionnés de logistique et transport, partager des opportunités et rester informés de nos activités.",
-    image: "🤝",
-    estImage: false
+    titre: "Ouverture de la chaîne WhatsApp",
+    type: "Réseautage",
+    date_evenement: null,
+    description: "Rejoignez notre chaîne WhatsApp pour échanger avec d'autres passionnés de logistique et transport, partager des opportunités et rester informés de nos activités."
   }
 ];
 
-// Ne modifiez pas le code ci-dessous
-document.addEventListener('DOMContentLoaded', () => {
-  const container = document.getElementById('events-container');
-  if (!container) return;
+function estAVenir(evt) {
+  return window.yltaIsUpcoming(evt);
+}
 
-  if (evenements.length === 0) {
+function carteEvenement(evt) {
+  const esc = window.yltaEsc;
+  const aVenir = estAVenir(evt);
+  const date = window.yltaFormatDate(evt.date_evenement);
+
+  const photos = window.yltaEventPhotos(evt);
+  const visuel = photos.length
+    ? `<div class="news-img has-photo"><img src="${esc(photos[0])}" alt="${esc(evt.titre)}" loading="lazy">${photos.length > 1 ? `<span class="real-count">📷 ${photos.length}</span>` : ''}</div>`
+    : `<div class="news-img">${window.yltaTypeIcon(evt.type)}</div>`;
+
+  const meta = [
+    date ? `<span class="news-date">${esc(date)}</span>` : '',
+    evt.lieu ? `<span class="news-place">${esc(evt.lieu)}</span>` : ''
+  ].join('');
+
+  const lien = evt.lien
+    ? `<a class="news-link" href="${esc(window.yltaSafeUrl(evt.lien))}" target="_blank" rel="noopener">${aVenir ? "S'inscrire →" : 'En savoir plus →'}</a>`
+    : '';
+
+  return `
+    <article class="news-card reveal" data-event="${esc(evt.id || '')}" tabindex="0" role="button" aria-label="Voir ${esc(evt.titre)}">
+      ${visuel}
+      <span class="news-type">${esc(evt.type || 'Événement')}</span>
+      ${aVenir ? '<span class="news-status">À venir</span>' : ''}
+      <div class="news-body">
+        ${meta ? `<div class="news-meta">${meta}</div>` : ''}
+        <h3>${esc(evt.titre)}</h3>
+        <p>${esc(evt.description)}</p>
+        ${lien}
+      </div>
+    </article>`;
+}
+
+function afficherEvenements(container, liste) {
+  if (!liste.length) {
     container.innerHTML = `
-      <div class="news-empty reveal visible">
+      <div class="news-empty">
         <div class="empty-icon">📰</div>
         <h3>Les actualités arrivent bientôt !</h3>
         <p>Rejoignez YLTA pour être informé de nos prochains événements.</p>
-      </div>
-    `;
+      </div>`;
     return;
   }
 
-  const html = evenements.map((evt, index) => {
-    // Gestion de l'image
-    let imageHTML = '';
-    if (evt.estImage) {
-      // Affichage d'une vraie image
-      imageHTML = `<img src="${evt.image}" alt="${evt.titre}" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid var(--border-color); display: block;">`;
-    } else {
-      // Affichage d'un emoji (design d'origine)
-      imageHTML = `<div class="news-img">${evt.image}</div>`;
-    }
+  // Événements à venir d'abord (le plus proche en premier), puis les passés (le plus récent en premier)
+  const aVenir = liste.filter(estAVenir)
+    .sort((a, b) => a.date_evenement.localeCompare(b.date_evenement));
+  const passes = liste.filter(e => !estAVenir(e))
+    .sort((a, b) => (b.date_evenement || '').localeCompare(a.date_evenement || ''));
 
-    // Assignation de la classe d'animation (stagger)
-    const staggerClass = 'stagger-' + Math.min(index + 1, 7);
+  const tries = [...aVenir, ...passes];
+  tries.forEach((e, i) => { if (!e.id) e.id = 'local-' + i; });
+  container.innerHTML = tries.map(carteEvenement).join('');
 
-    return `
-      <div class="news-card reveal ${staggerClass}">
-        ${imageHTML}
-        <div class="news-body">
-          <p class="news-date">${evt.date}</p>
-          <h3>${evt.titre}</h3>
-          <p>${evt.description}</p>
-        </div>
-      </div>
-    `;
-  }).join('');
+  // Ouvrir la fiche complète (description + photos) au clic ou avec Entrée
+  const ouvrir = (ev) => {
+    if (ev.target.closest('a')) return;
+    const carte = ev.target.closest('[data-event]');
+    if (!carte) return;
+    if (ev.type === 'keydown' && ev.key !== 'Enter') return;
+    window.yltaOpenEvent(tries.find(e => e.id === carte.dataset.event));
+  };
+  container.onclick = ouvrir;
+  container.onkeydown = ouvrir;
 
-  container.innerHTML = html;
-  
-  // Relancer l'observeur d'intersection pour les nouveaux éléments
-  setTimeout(() => {
-    const revealElements = container.querySelectorAll('.reveal');
-    if (window.revealObserver) {
-      revealElements.forEach(el => window.revealObserver.observe(el));
-    }
-  }, 100);
+  const cartes = [...container.querySelectorAll('.reveal')];
+  cartes.forEach((c, i) => c.classList.add('stagger-' + Math.min(i + 1, 7)));
+  if (window.yltaReveal) window.yltaReveal(cartes);
+  else cartes.forEach(c => c.classList.add('visible'));
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const container = document.getElementById('events-container');
+  if (!container) return;
+
+  container.innerHTML = '<div class="news-loading">Chargement des événements…</div>';
+
+  let liste = EVENEMENTS_SECOURS;
+  if (window.yltaDb) {
+    const { data, error } = await window.yltaDb
+      .from('evenements')
+      .select('id, titre, type, date_evenement, lieu, description, image_url, lien, galerie')
+      .eq('publie', true);
+    if (error) console.error('[YLTA] Événements :', error.message);
+    else liste = data;
+  }
+
+  afficherEvenements(container, liste);
 });

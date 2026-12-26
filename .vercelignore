@@ -1,0 +1,6 @@
+# Fichiers présents sur GitHub mais à ne pas mettre en ligne sur le site
+supabase/
+.github/
+README.md
+.gitignore
+.vercelignore

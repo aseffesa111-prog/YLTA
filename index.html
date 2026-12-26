@@ -28,7 +28,7 @@
         <a href="activites.html">Activités</a>
         <a href="actualites.html">Actualités</a>
         <a href="contact.html">Contact</a>
-        <a href="contact.html#rejoindre" class="btn-nav">Rejoindre YLTA</a>
+        <a href="adhesion.html" class="btn-nav">Rejoindre YLTA</a>
       </div>
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span>
@@ -48,35 +48,78 @@
     <div class="container">
       <div class="hero-grid">
         <div class="hero-content">
-          <div class="hero-badge">Communauté Panafricaine</div>
+          <div class="hero-badge">Association Panafricaine</div>
           <h1>Connecter les <span class="highlight">jeunes talents</span> de la logistique en Afrique</h1>
           <p>YLTA rassemble étudiants et jeunes professionnels de la Supply Chain, du Transport et de la Logistique à travers toute l'Afrique pour construire ensemble l'avenir du secteur.</p>
           <div class="hero-buttons">
-            <a href="contact.html#rejoindre" class="btn btn-primary">Rejoindre la communauté ✦</a>
+            <a href="adhesion.html" class="btn btn-primary">Rejoindre l'association ✦</a>
             <a href="activites.html" class="btn btn-outline">Découvrir nos activités →</a>
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
+              <span class="stat-code">ACT</span>
               <h3>5+</h3>
               <p>Types d'activités</p>
             </div>
             <div class="hero-stat">
+              <span class="stat-code">MBR</span>
               <h3>+400</h3>
-              <p>Membres </p>
+              <p>Membres</p>
             </div>
             <div class="hero-stat">
-              <h3>🌍</h3>
+              <span class="stat-code">ZONE</span>
+              <h3><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></h3>
               <p>Toute l'Afrique</p>
             </div>
           </div>
         </div>
         <div class="hero-illustration">
           <div class="hero-illustration-glow"></div>
-          <img src="hero-illustration.png" alt="Illustration de jeunes professionnels africains dans la logistique et le transport">
+          <div class="tracking-window">
+            <div class="tracking-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="tracking-title">YLTA Network · suivi en temps réel</span>
+              <span class="live">LIVE</span>
+            </div>
+            <img src="hero-illustration.png" alt="Illustration de jeunes professionnels africains dans la logistique et le transport">
+          </div>
+
+          <div class="float-chip chip-transit">
+            <span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v11H1zM14 9h4l3 3.5V16h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span>
+            <span class="chip-text">
+              <small>EN TRANSIT</small>
+              <strong>Talents → Carrière</strong>
+              <span class="chip-progress"><span></span></span>
+            </span>
+          </div>
+
+          <div class="float-chip chip-hub">
+            <span class="chip-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="chip-text">
+              <small>HUB ACTIF</small>
+              <strong>Afrique de l'Ouest</strong>
+            </span>
+          </div>
+
+          <div class="float-chip chip-delivered">
+            <span class="chip-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <span class="chip-text">
+              <small>LIVRÉ</small>
+              <strong>Compétences</strong>
+            </span>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- ====== BANDEAU DÉFILANT (tableau des départs) ====== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Supply Chain</span><span>Transport multimodal</span><span>Entreposage</span><span>Fret maritime</span><span>Dernier kilomètre</span><span>Gestion de flotte</span><span>Douane &amp; transit</span><span>Logistique digitale</span><span>Approvisionnement</span>
+      <span>Supply Chain</span><span>Transport multimodal</span><span>Entreposage</span><span>Fret maritime</span><span>Dernier kilomètre</span><span>Gestion de flotte</span><span>Douane &amp; transit</span><span>Logistique digitale</span><span>Approvisionnement</span>
+    </div>
+  </div>
 
   <!-- ====== MISSION & VISION ====== -->
   <section class="section" id="mission">
@@ -88,14 +131,32 @@
       </div>
       <div class="mission-grid">
         <div class="mission-card reveal">
-          <div class="icon">🎯</div>
+          <div class="waybill-head">
+            <span>Bordereau · Mission</span>
+            <span class="ref">N° YLTA-001</span>
+          </div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
           <h3>Notre Mission</h3>
-          <p>Favoriser l'insertion professionnelle des jeunes africains dans les métiers de la Supply Chain, du Transport et de la Logistique à travers des formations, du mentorat, du réseautage et des événements de qualité.</p>
+          <p>Créer un pont entre les jeunes étudiants et les professionnels de la Supply Chain.</p>
+          <div class="waybill-route">
+            <span class="stop">Étudiants</span>
+            <span class="line"></span>
+            <span class="stop">Professionnels</span>
+          </div>
         </div>
         <div class="mission-card reveal">
-          <div class="icon">🔭</div>
+          <div class="waybill-head">
+            <span>Bordereau · Vision</span>
+            <span class="ref">N° YLTA-002</span>
+          </div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>
           <h3>Notre Vision</h3>
-          <p>Devenir la première communauté panafricaine de référence qui accompagne les jeunes talents de la logistique et du transport vers l'excellence professionnelle et l'innovation dans le secteur en Afrique.</p>
+          <p>Construire la nouvelle génération de jeunes étudiants qui seront les futurs leaders de la Supply Chain en Afrique.</p>
+          <div class="waybill-route">
+            <span class="stop">Étudiants</span>
+            <span class="line"></span>
+            <span class="stop">Leaders</span>
+          </div>
         </div>
       </div>
     </div>
@@ -110,36 +171,36 @@
         <p class="section-subtitle mx-auto reveal">Des programmes concrets pour développer vos compétences et votre réseau dans le secteur de la logistique et du transport.</p>
       </div>
       <div class="activities-grid">
-        <div class="activity-card reveal">
-          <div class="activity-icon">🎓</div>
+        <a href="activites.html#formations" class="activity-card reveal" data-code="YLTU 100101">
+          <div class="activity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v5"/></svg></div>
           <h3>Formations</h3>
           <p>Des sessions de formation pratiques animées par des experts du secteur pour renforcer vos compétences techniques et managériales.</p>
-        </div>
-        <div class="activity-card reveal">
-          <div class="activity-icon">💻</div>
+        </a>
+        <a href="activites.html#webinaires" class="activity-card reveal" data-code="YLTU 100202">
+          <div class="activity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8 5 2.5-5 2.5z"/></svg></div>
           <h3>Webinaires</h3>
           <p>Des conférences en ligne accessibles à tous, avec des intervenants de renom qui partagent leur expertise et leur vision.</p>
-        </div>
-        <div class="activity-card reveal">
-          <div class="activity-icon">🛠️</div>
+        </a>
+        <a href="activites.html#ateliers" class="activity-card reveal" data-code="YLTU 100303">
+          <div class="activity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
           <h3>Ateliers</h3>
           <p>Des ateliers interactifs et collaboratifs pour mettre en pratique vos connaissances et développer des solutions innovantes.</p>
-        </div>
-        <div class="activity-card reveal">
-          <div class="activity-icon">🎤</div>
+        </a>
+        <a href="activites.html#conferences" class="activity-card reveal" data-code="YLTU 100404">
+          <div class="activity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></div>
           <h3>Conférences</h3>
           <p>Des événements majeurs réunissant professionnels, académiciens et étudiants pour échanger sur les enjeux du secteur.</p>
-        </div>
-        <div class="activity-card reveal">
-          <div class="activity-icon">🏭</div>
+        </a>
+        <a href="activites.html#visites" class="activity-card reveal" data-code="YLTU 100505">
+          <div class="activity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg></div>
           <h3>Visites d'entreprise</h3>
           <p>Des visites immersives dans des entreprises leaders de la logistique pour découvrir le terrain et créer des opportunités.</p>
-        </div>
-        <div class="activity-card reveal">
-          <div class="activity-icon">🤝</div>
+        </a>
+        <a href="activites.html#reseautage" class="activity-card reveal" data-code="YLTU 100606">
+          <div class="activity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></div>
           <h3>Réseautage</h3>
           <p>Des moments d'échange et de networking pour bâtir des relations professionnelles solides à travers le continent.</p>
-        </div>
+        </a>
       </div>
       <div class="text-center" style="margin-top: 40px;">
         <a href="activites.html" class="btn btn-blue reveal">En savoir plus →</a>
@@ -158,7 +219,7 @@
       <div class="team-grid">
 
         <div class="team-card reveal">
-          <img class="avatar" src="Yao Kevin TOSSA.jpeg" alt="Yao Kevin TOSSA">
+          <img class="avatar" src="img/equipe/yao-kevin-tossa.jpg" alt="Yao Kevin TOSSA">
           <h4>Yao Kevin TOSSA</h4>
           <p class="role">Président</p>
         </div>
@@ -207,10 +268,10 @@
   <section class="section join-section" id="cta">
     <div class="container">
       <div class="join-content reveal">
-        <h2>Rejoignez la communauté YLTA</h2>
+        <h2>Rejoindre YLTA en tant que membre</h2>
         <p>Faites partie d'un réseau dynamique de jeunes professionnels et étudiants passionnés par la logistique et le transport en Afrique.</p>
         <div class="hero-buttons" style="justify-content: center;">
-          <a href="contact.html#rejoindre" class="btn btn-primary">Intégrer YLTA ✦</a>
+          <a href="adhesion.html" class="btn btn-primary">Intégrer YLTA ✦</a>
           <a href="contact.html" class="btn btn-outline">Nous contacter →</a>
         </div>
       </div>
@@ -255,7 +316,7 @@
         </div>
         <div class="footer-col">
           <h4>Nous Rejoindre</h4>
-          <a href="contact.html#rejoindre">Devenir Membre</a>
+          <a href="adhesion.html">Devenir Membre</a>
           <a href="contact.html">Nous Contacter</a>
         </div>
       </div>

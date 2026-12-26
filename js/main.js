@@ -19,6 +19,15 @@ document.addEventListener('DOMContentLoaded', () => {
   backToTop.setAttribute('aria-label', 'Retour en haut');
   document.body.appendChild(backToTop);
 
+  // Route + camion en bas des en-têtes (accueil et sous-pages)
+  document.querySelectorAll('.hero, .page-hero').forEach(header => {
+    const road = document.createElement('div');
+    road.className = 'road';
+    road.setAttribute('aria-hidden', 'true');
+    road.innerHTML = '<div class="road-truck"><img src="img/truck.svg" alt=""></div>';
+    header.appendChild(road);
+  });
+
   backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
@@ -116,6 +125,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealElements.forEach(el => revealObserver.observe(el));
   }
+
+  // Pour les éléments ajoutés plus tard (ex. événements chargés depuis la base)
+  window.yltaReveal = (elements) => {
+    elements.forEach(el => {
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        obs.observe(el);
+      } else {
+        el.classList.add('visible');
+      }
+    });
+  };
 
   /* ---------- Active nav link highlight ---------- */
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
